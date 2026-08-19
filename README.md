@@ -154,16 +154,17 @@ python ml_pipeline/export_c_model.py
 
 ---
 
-## 📖 Citation
+## 📖 Project Citation & Attribution
 
-If you use this project or research in your academic work, please cite:
+If you use this project, hardware design, or firmware in your research, please cite:
 
 ```bibtex
-@article{smartspiro2026,
-  title={SmartSpiro: A Cost-Effective Multi-Modal IoT Spirometer with Edge Machine Learning for Screening-Level Respiratory Monitoring},
-  author={Dipu, MD. Rakib Hassan and Research Contributors},
-  journal={Preprint / Biomedical Engineering Archive},
-  year={2026}
+@misc{smartspiro2026,
+  author = {MD. Rakib Hassan Dipu},
+  title = {SmartSpiro: A Cost-Effective Multi-Modal IoT Spirometer with Edge Machine Learning for Screening-Level Respiratory Monitoring},
+  year = {2026},
+  publisher = {GitHub},
+  howpublished = {\url{https://github.com/rakibdipu/spirometer_Github}}
 }
 ```
 
