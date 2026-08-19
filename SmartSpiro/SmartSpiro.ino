@@ -13,7 +13,8 @@
  *   - 2nd-order Butterworth LPF (fc = 25 Hz)
  *   - NVS Flash Persistent 3L Syringe Calibration Manager
  *   - Multi-User Demographics profile switcher
- *   - On-device Decision Tree / Ensemble Classifier for 3-class risk diagnosis
+ * Author: MD. Rakib Hassan Dipu (@rakibdipu)
+ * Contact: rakibdipu007@gmail.com
  * =====================================================================
  */
 

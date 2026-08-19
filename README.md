@@ -161,7 +161,7 @@ If you use this project or research in your academic work, please cite:
 ```bibtex
 @article{smartspiro2026,
   title={SmartSpiro: A Cost-Effective Multi-Modal IoT Spirometer with Edge Machine Learning for Screening-Level Respiratory Monitoring},
-  author={Chowdhury, Rakib and Research Contributors},
+  author={Dipu, MD. Rakib Hassan and Research Contributors},
   journal={Preprint / Biomedical Engineering Archive},
   year={2026}
 }
@@ -169,5 +169,11 @@ If you use this project or research in your academic work, please cite:
 
 ---
 
+## 👨‍💻 Author & Maintainer
+- **MD. Rakib Hassan Dipu** ([@rakibdipu](https://github.com/rakibdipu))
+- Email: [rakibdipu007@gmail.com](mailto:rakibdipu007@gmail.com)
+
+---
+
 ## 📄 License
-This project is licensed under the [MIT License](LICENSE) - open for academic, clinical, and commercial development.
+This project is licensed under the [MIT License](LICENSE) - Copyright (c) 2026 MD. Rakib Hassan Dipu.
