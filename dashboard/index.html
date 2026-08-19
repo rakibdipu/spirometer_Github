@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartSpiro - AI & IoT Spirometry Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <header class="navbar">
+        <div class="brand">
+            <div class="logo-icon">🫁</div>
+            <div>
+                <h1>SmartSpiro</h1>
+                <p class="subtitle">AI & IoT Pulmonary Diagnostic & Calibration Telemetry</p>
+            </div>
+        </div>
+        <div class="nav-actions">
+            <button id="connectSerialBtn" class="btn btn-primary">⚡ Connect USB / Serial</button>
+            <button id="simBtn" class="btn btn-secondary">▶ Run Clinical Simulation</button>
+            <button id="exportCsvBtn" class="btn btn-outline">📥 Export CSV</button>
+            <span id="connStatus" class="badge badge-offline">Offline</span>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Patient Demographics, Multi-User Sync & Sensor Calibration -->
+        <section class="top-grid">
+            <div class="card patient-card">
+                <h2>👤 Multi-User Demographics & Profile Switcher</h2>
+                <div class="form-grid">
+                    <div>
+                        <label>Age (years)</label>
+                        <input type="number" id="patAge" value="45" min="10" max="100">
+                    </div>
+                    <div>
+                        <label>Sex</label>
+                        <select id="patSex">
+                            <option value="1" selected>Male</option>
+                            <option value="0">Female</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label>Height (cm)</label>
+                        <input type="number" id="patHeight" value="175" min="100" max="230">
+                    </div>
+                    <div>
+                        <label>Weight (kg)</label>
+                        <input type="number" id="patWeight" value="72" min="30" max="200">
+                    </div>
+                </div>
+                <div class="patient-actions" style="margin-top: 10px; display: flex; gap: 8px;">
+                    <button id="syncPatientBtn" class="btn btn-outline" style="font-size: 0.8rem; flex: 1;">🔄 Sync Demographics to ESP32</button>
+                </div>
+            </div>
+
+            <!-- Calibration Panel -->
+            <div class="card calib-card">
+                <h2>⚙️ Sensor Calibration Manager (NVS Flash)</h2>
+                <div class="calib-controls" style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px;">
+                    <button id="tareBtn" class="btn btn-outline" style="flex: 1;">⚖️ Tare Zero Offset</button>
+                    <button id="calib3lBtn" class="btn btn-outline" style="flex: 1;">🧪 3L Syringe Calibration</button>
+                    <button id="resetCalibBtn" class="btn btn-outline" style="color: #ff7b72;">↺ Factory Reset</button>
+                </div>
+                <div class="calib-status-box" style="background: #0e1117; padding: 8px; border-radius: 4px; font-size: 0.8rem; border: 1px solid #30363d;">
+                    <div id="calibStatus">Calibration Status: <span class="badge badge-online">NVS Loaded (3L Gain: 1.000, BTPS: 1.085)</span></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- AI Diagnostic Banner -->
+        <section class="ai-section">
+            <div class="card ai-card">
+                <h2>🤖 Multi-Model AI Pulmonary Disease Classification (GLI-2012 / GOLD)</h2>
+                <div class="ai-banner" id="aiBanner">
+                    <div>
+                        <div class="ai-status-text" id="aiStatus">Awaiting Test Maneuver...</div>
+                        <div class="ai-confidence" id="aiConfidence">GLI-2012 Predicted FEV1: -- L | LLN: -- L</div>
+                    </div>
+                    <div class="ai-badge" id="aiBadge">STANDBY</div>
+                </div>
+                <div class="ats-quality" id="atsQuality">
+                    ATS/ERS 2019 Quality Criteria: <span id="atsBadge" class="badge badge-info">Standard Check Ready</span>
+                    &bull; GOLD Staging: <span id="goldBadge" class="badge badge-info">--</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Metric Cards -->
+        <section class="metrics-grid">
+            <div class="metric-card">
+                <div class="metric-title">FEV1</div>
+                <div class="metric-value" id="valFev1">-- <span class="metric-unit">L</span></div>
+                <div class="metric-sub" id="predFev1">Pred: -- L</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-title">FVC</div>
+                <div class="metric-value" id="valFvc">-- <span class="metric-unit">L</span></div>
+                <div class="metric-sub" id="predFvc">Pred: -- L</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-title">FEV1 / FVC</div>
+                <div class="metric-value" id="valRatio">-- <span class="metric-unit">%</span></div>
+                <div class="metric-sub" id="ratioStatus">Normal &ge; 70%</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-title">PEFR</div>
+                <div class="metric-value" id="valPefr">-- <span class="metric-unit">L/min</span></div>
+                <div class="metric-sub" id="valPefrLps">-- L/s</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-title">FEF 25-75%</div>
+                <div class="metric-value" id="valFef">-- <span class="metric-unit">L/s</span></div>
+                <div class="metric-sub">Mid-Expiratory Flow</div>
+            </div>
+            <div class="metric-card vital-card">
+                <div class="metric-title">SpO2 (PPG)</div>
+                <div class="metric-value text-cyan" id="valSpo2">-- <span class="metric-unit">%</span></div>
+                <div class="metric-sub">MAX30102 Oximeter</div>
+            </div>
+            <div class="metric-card vital-card">
+                <div class="metric-title">Heart Rate</div>
+                <div class="metric-value text-red" id="valHr">-- <span class="metric-unit">BPM</span></div>
+                <div class="metric-sub">Optical Pulse</div>
+            </div>
+        </section>
+
+        <!-- Charts Section -->
+        <section class="charts-grid">
+            <div class="card chart-card">
+                <h2>📈 Flow-Volume Loop (Q vs. V)</h2>
+                <div class="chart-container">
+                    <canvas id="flowVolumeChart"></canvas>
+                </div>
+            </div>
+            <div class="card chart-card">
+                <h2>⏱️ Volume-Time Curve (V vs. t)</h2>
+                <div class="chart-container">
+                    <canvas id="volumeTimeChart"></canvas>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>SmartSpiro Framework &bull; ESP32-S3 Multi-Model AI Spirometer &bull; ATS/ERS 2019 &bull; NVS Calibration Engine</p>
+    </footer>
+
+    <script src="dashboard.js"></script>
+</body>
+</html>

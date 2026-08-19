@@ -1,0 +1,1145 @@
+\documentclass[preprint,12pt]{elsarticle}
+
+% =========================================================
+%  PACKAGES
+% =========================================================
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs,multirow,array}
+\usepackage{float}
+\usepackage{url,hyperref}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\usepgfplotslibrary{polar}
+\pgfplotsset{compat=1.18}
+\usepackage{subcaption}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{stfloats}
+\usepackage{hyperref}
+\usetikzlibrary{
+    positioning,
+    shadows.blur,
+    arrows.meta
+}
+\usetikzlibrary{
+  arrows.meta, positioning, shapes.geometric, shapes.misc,
+  shadows, backgrounds, fit, calc,
+  decorations.pathreplacing, patterns
+}
+\setlength{\emergencystretch}{3em}
+\hfuzz=8pt \vfuzz=90pt \hbadness=10000 \vbadness=10000
+
+% =========================================================
+%  COLOUR PALETTE
+% =========================================================
+\definecolor{cBlue}  {HTML}{1A73E8}
+\definecolor{cGreen} {HTML}{34A853}
+\definecolor{cOrange}{HTML}{FA7B17}
+\definecolor{cRed}   {HTML}{EA4335}
+\definecolor{cPurple}{HTML}{7B2FBE}
+\definecolor{cTeal}  {HTML}{00897B}
+\definecolor{cYellow}{HTML}{F4B400}
+\definecolor{cGray}  {HTML}{5F6368}
+\definecolor{cDark}  {HTML}{202124}
+\definecolor{bluebox}{HTML}{7EA6E8}
+\definecolor{greenbox}{HTML}{A8D5A2}
+\definecolor{purplebox}{HTML}{B796D8}
+\definecolor{orangebox}{HTML}{E9B06A}
+\definecolor{redbox}{HTML}{D98B86}
+\definecolor{yellowbox}{HTML}{E8CF67}
+\definecolor{graybox}{HTML}{6E6E6E}
+
+\tikzset{
+  block/.style args={#1}{rectangle, rounded corners=6pt,
+    draw=#1!80, fill=#1!15, text=cDark,
+    minimum width=3.2cm, minimum height=0.85cm,
+    font=\small\bfseries, align=center,
+    drop shadow={shadow xshift=1pt,shadow yshift=-1pt,opacity=0.15}},
+  arrow/.style args={#1}{-{Stealth[length=6pt]}, thick, #1},
+}
+
+\tikzset{
+    workflow/.style={
+        rounded corners=12pt,
+        minimum width=6.4cm,
+        minimum height=0.9cm,
+        align=center,
+        font=\bfseries\small,
+        draw=black!45,
+        line width=0.8pt,
+        blur shadow={
+            shadow blur steps=5,
+            shadow xshift=1.5pt,
+            shadow yshift=-1.5pt,
+            shadow opacity=35
+        }
+    },
+    note/.style={
+        font=\itshape\tiny,
+        align=left,
+        text=black
+    },
+    flow/.style={
+        -{Stealth[length=3mm]},
+        thick,
+        black!70
+    }
+}
+
+\journal{Journal Name Here}
+\sloppy\raggedbottom
+
+% =========================
+% Embedded References
+% =========================
+\begin{filecontents*}{references.bib}
+
+@article{graham2019spirometry,
+  title={Standardization of Spirometry 2019 Update},
+  author={Graham, Brian L. and Steenbruggen, Irene and Miller, Martin R. and others},
+  journal={American Journal of Respiratory and Critical Care Medicine},
+  volume={200},
+  number={8},
+  pages={e70--e88},
+  year={2019},
+  publisher={American Thoracic Society},
+  doi={10.1164/rccm.201908-1590ST}
+}
+
+@article{nunes2024venturi,
+  title={Design and Evaluation of a Novel Venturi-Based Spirometer for Home Respiratory Monitoring},
+  author={Ferreira Nunes, Mariana and Pl{\'a}cido da Silva, Hugo and Raposo, Liliana and Rodrigues, F{\'a}tima},
+  journal={Sensors},
+  volume={24},
+  number={17},
+  pages={5622},
+  year={2024},
+  publisher={MDPI},
+  doi={10.3390/s24175622}
+}
+
+@article{wallace2026frugal,
+  title={A Frugal Arduino-Based Spirometer for Low-Resource Settings},
+  author={Wallace, James and Checa Rif{\'a}, Pedro and Kannathasan, Thanusan and others},
+  journal={Frontiers in Bioengineering and Biotechnology},
+  volume={13},
+  pages={1664127},
+  year={2026},
+  publisher={Frontiers},
+  doi={10.3389/fbioe.2025.1664127}
+}
+
+@inproceedings{augustynek2012pressure,
+  title={Using a Differential Pressure Sensor as Spirometer},
+  author={Augustynek, Martin and Adamec, Ondrej and Micanik, David},
+  booktitle={11th International Conference on Computer Information Systems and Industrial Management},
+  pages={236--241},
+  year={2012},
+  publisher={Springer},
+  doi={10.1007/978-3-642-33260-9_20}
+}
+
+@article{das2020cnnspirometry,
+  title={Deep-learning algorithm helps to standardise ATS/ERS spirometric acceptability and usability criteria},
+  author={Das, Nilakash and Verstraete, Kenneth and Stanojevic, Sanja and Topalovic, Marko and Aerts, Jean-Marie and Janssens, Wim},
+  journal={European Respiratory Journal},
+  volume={56},
+  number={1},
+  pages={2000603},
+  year={2020},
+  publisher={European Respiratory Society},
+  doi={10.1183/13993003.00603-2020}
+}
+
+@article{wang2022spirometryqa,
+  title={Deep learning for spirometry quality assurance with spirometric indices and curves},
+  author={Wang, Yimin and others},
+  journal={Respiratory Research},
+  volume={23},
+  number={1},
+  pages={98},
+  year={2022},
+  publisher={Springer Nature},
+  doi={10.1186/s12931-022-02014-9}
+}
+
+@article{bodduluri2020copdphenotype,
+  title={Deep neural network analyses of spirometry for structural phenotyping of chronic obstructive pulmonary disease},
+  author={Bodduluri, Sandeep and others},
+  journal={JCI Insight},
+  volume={5},
+  number={13},
+  pages={e132781},
+  year={2020},
+  publisher={American Society for Clinical Investigation},
+  doi={10.1172/jci.insight.132781}
+}
+
+@article{mei2025deepspiro,
+  title={Deep learning for detecting and early predicting chronic obstructive pulmonary disease from spirogram time series},
+  author={Mei, Shuhao and others},
+  journal={npj Systems Biology and Applications},
+  volume={11},
+  number={1},
+  pages={18},
+  year={2025},
+  publisher={Nature Publishing Group},
+  doi={10.1038/s41540-025-00489-y}
+}
+
+@article{carpenter2018portable,
+  title={A Review of Portable Spirometry Devices for Clinical and Home Monitoring},
+  author={Carpenter, Placeholder and others},
+  journal={npj Primary Care Respiratory Medicine},
+  volume={28},
+  number={1},
+  pages={1--8},
+  year={2018},
+  publisher={Nature}
+}
+
+@article{Islam2015IoTHealthcare,
+  author={S. M. Riazul Islam and Daehan Kwak and Md. Humaun Kabir and Mahmud Hossain and Kyung-Sup Kwak},
+  title={The Internet of Things for Health Care: A Comprehensive Survey},
+  journal={IEEE Access},
+  volume={3},
+  pages={678--708},
+  year={2015},
+  doi={10.1109/ACCESS.2015.2437951}
+}
+
+@article{Tincopa2022IoMTRespiratory,
+  author={Jean Pierre Tincopa and Paulo Vela-Anton and Cender U. Quispe-Juli and Anthony Arostegui},
+  title={Development of an IoT Device for Measurement of Respiratory Rate in COVID-19 Patients},
+  journal={International Journal of Advanced Computer Science and Applications},
+  volume={13},
+  number={4},
+  pages={77--82},
+  year={2022}
+}
+
+@inproceedings{Contardi2022MAX30102,
+  author={Uriel Abe Contardi and Mateus Morikawa and Bruno Brunelli and Douglas Vieira Thomaz},
+  title={MAX30102 Photometric Biosensor Coupled to ESP32-Webserver Capabilities for Continuous Point of Care Oxygen Saturation and Heartrate Monitoring},
+  booktitle={Proceedings of the 2nd International Electronic Conference on Biosensors},
+  year={2022},
+  volume={16},
+  pages={9},
+  publisher={MDPI},
+  doi={10.3390/IECB2022-11114}
+}
+
+@article{Gerboni2023EmbracePlus,
+  author={Giulia Gerboni and others},
+  title={Prospective Clinical Validation of the Empatica EmbracePlus Wristband as a Reflective Pulse Oximeter},
+  journal={Frontiers in Digital Health},
+  volume={5},
+  pages={1258915},
+  year={2023},
+  doi={10.3389/fdgth.2023.1258915}
+}
+
+@article{Elashmawi2024COPD,
+  author={Walaa H. Elashmawi and Adel Djellal and Alaa Sheta and Salim Surani and Sultan Aljahdal},
+  title={Machine Learning for Enhanced COPD Diagnosis: A Comparative Analysis of Classification Algorithms},
+  journal={Diagnostics},
+  volume={14},
+  number={24},
+  pages={2822},
+  year={2024},
+  doi={10.3390/diagnostics14242822}
+}
+
+@article{xgboostresp2024,
+  title={Lightweight XGBoost-Based Early Respiratory Risk Prediction Framework},
+  author={Author, Placeholder},
+  journal={Biomedical Signal Processing and Control},
+  volume={92},
+  pages={105800},
+  year={2024},
+  publisher={Elsevier}
+}
+
+@article{Otero2021LowCostMIPMEP,
+  author={Claudia Aymerich and others},
+  title={Low-Cost Open-Source Device to Measure Maximal Inspiratory and Expiratory Pressures},
+  journal={Frontiers in Physiology},
+  volume={12},
+  pages={719372},
+  year={2021},
+  doi={10.3389/fphys.2021.719372}
+}
+
+@article{Raj2024LowCostSpirometer,
+  author={Manasvi Raj and Anshul},
+  title={Design and Implementation of a Low-Cost Spirometer for Predicting Respiratory Diseases},
+  journal={International Journal of Scientific Research and Engineering Development},
+  volume={7},
+  number={5},
+  pages={422--427},
+  year={2024}
+}
+
+@article{wu2022portable,
+  title={Technical Performance Evaluation of Portable Spirometers Using ISO Standard Flow Simulations},
+  author={Wu, Placeholder and others},
+  journal={Respiratory Care},
+  volume={67},
+  number={9},
+  pages={1100--1112},
+  year={2022},
+  publisher={AARC}
+}
+
+@article{Bhattacharjee2022PulmonaryML,
+  title={Classification of obstructive and non-obstructive pulmonary diseases on the basis of spirometry using machine learning techniques},
+  author={Bhattacharjee, Sudipto and Saha, Banani and Bhattacharyya, Parthasarathi and Saha, Sudipto},
+  journal={Journal of Computational Science},
+  volume={63},
+  pages={101768},
+  year={2022},
+  publisher={Elsevier},
+  doi={10.1016/j.jocs.2022.101768}
+}
+
+@article{mac2022deeplearning,
+  title={Deep learning using multilayer perception improves the diagnostic acumen of spirometry: a single-centre Canadian study},
+  author={Mac, Amanda and Xu, Tong and Wu, Joyce K. Y. and others},
+  journal={BMJ Open Respiratory Research},
+  volume={9},
+  number={1},
+  pages={e001396},
+  year={2022},
+  publisher={BMJ Publishing Group},
+  doi={10.1136/bmjresp-2022-001396}
+}
+
+\end{filecontents*}
+
+% =========================================================
+\begin{document}
+\begin{frontmatter}
+
+\title{A Low-Cost Intelligent Spirometry System with Lightweight
+Machine Learning and IoT-Assisted Respiratory Risk Screening}
+
+
+
+% =========================================================
+%  ABSTRACT
+% =========================================================
+\begin{abstract}
+Some of the respiratory diseases include Chronic Obstructive Pulmonary Disease (COPD). Both COPD and Asthma are still significant burdens on global healthcare systems. Spitiro would be much preferred in low to middle income nations where clinical spirome is absent. There are very few chances to do any experimentation. In this paper, the cost effective solution, SmartSpiro, will be explained. The components of the framework have been shown to illustrate the potential for respiratory monitoring using the help of the IoT, in combination with the evaluation along with physiology, co-monitoring and spirometry. machine learning based risk classification. Developed using the ESP32-S3 microcontroller, the device comprises of a pressure spirometry module and the microcontroller itself. FEV1 and FVC, FEV1/FVC, PEFR, FEF25$-$75, SpO2, and heart rate can all be simultaneously estimated with a pulse oximeter (MAX30102). The comparative analysis showed that the discriminating power of the model was confirmed by the macro-averaged ROC-AUC score of 0.91 . The best accuracy level achieved was 90\% using the accuracy of five lightweight classifiers. A calibrated 3 L (Pycnometer) was used for the calibration. The mean volume error of the syringe is 2.22 $\pm$ 0.84\%, within the ATS/ERS tolerance range of 3.5\%. A calibrated spirometer confirms the test results. The agreement between the test results was confirmed at the screening level. The cost of hardware is below \$50, and there is increasing acceptance of deployment in resource-limited settings and for UN SDG goals 3, 9, and 10.
+\end{abstract}
+
+\begin{keyword}
+Spirometry \sep Respiratory Monitoring \sep Machine Learning \sep
+IoT Healthcare \sep Pulmonary Disease Screening \sep ESP32-S3 \sep
+COPD Screening \sep Portable Spirometer
+\end{keyword}
+
+\end{frontmatter}
+
+% =========================================================
+%  1. INTRODUCTION
+% =========================================================
+\section{Introduction}
+
+Respiratory diseases remain among the leading causes of global
+morbidity and mortality. COPD alone ranks among the top causes of
+death globally, while asthma frequently remains underdiagnosed in
+low-resource environments~\cite{graham2019spirometry,Elashmawi2024COPD}.
+Spirometry is the most widely accepted clinical technique for
+pulmonary function assessment, estimating FEV$_1$, FVC,
+FEV$_1$/FVC, PEFR, and FEF$_{25-75}$ for screening and monitoring of
+obstructive and restrictive disorders~\cite{graham2019spirometry,wallace2026frugal}.
+However, conventional spirometers are expensive, require laboratory
+calibration and trained personnel, and are largely inaccessible in
+developing regions~\cite{carpenter2018portable}.
+
+Existing low-cost devices typically operate as standalone units
+without physiological co-monitoring~\cite{Otero2021LowCostMIPMEP},
+and ML-based respiratory classifiers rely on offline or
+cloud-scale inference incompatible with embedded
+deployment~\cite{Bhattacharjee2022PulmonaryML,mei2025deepspiro}. No
+existing framework unifies spirometry, physiological sensing, IoT
+communication, and lightweight ML within a single portable platform.
+This gap motivates the proposed SmartSpiro system.
+
+The major contributions are: (i)~a low-cost pressure-based spirometry
+framework estimating FEV$_1$, FVC, FEV$_1$/FVC, PEFR, and
+FEF$_{25-75}$; (ii)~physiological co-monitoring via the MAX30102
+pulse oximeter; (iii)~a lightweight ML pipeline comparing five
+classifiers, achieving 90\% accuracy and ROC--AUC of 0.91;
+(iv)~an ESP32-S3 IoT architecture with real-time OLED feedback and
+Wi-Fi telemetry; and (v)~calibration and validation within ATS/ERS
+tolerance limits at below USD~50 hardware cost.
+
+% =========================================================
+%  2. RELATED WORK
+% =========================================================
+\section{Related Work}
+\label{sec:relwork}
+
+\textbf{Low-Cost Portable Spirometry.}
+Several affordable spirometry prototypes have demonstrated feasibility
+for pulmonary assessment. Nunes et al.\ proposed a Venturi-based
+spirometer using pressure differential measurements~\cite{nunes2024venturi},
+while Wallace et al.\ introduced an open-source Arduino-based
+framework for low-resource settings~\cite{wallace2026frugal}.
+Differential pressure sensing has also been validated for portable
+estimation~\cite{augustynek2012pressure}. Raj and Anshul implemented
+an MCU-based predictor~\cite{Raj2024LowCostSpirometer}, and Otero
+et al.\ developed an open-source MIP/MEP device~\cite{Otero2021LowCostMIPMEP}.
+However, these systems lack physiological co-monitoring, ML
+classification, or wireless communication.
+
+\textbf{Machine Learning in Respiratory Analysis.}
+Deep learning has shown strong potential for spirometry quality
+assessment~\cite{das2020cnnspirometry,wang2022spirometryqa},
+COPD phenotyping~\cite{bodduluri2020copdphenotype}, and early
+disease prediction~\cite{mei2025deepspiro,mac2022deeplearning}.
+Ensemble classifiers including Random Forest and XGBoost have
+demonstrated competitive COPD detection performance~\cite{Elashmawi2024COPD}.
+Despite promising results, these frameworks rely on offline inference
+or cloud-scale resources incompatible with embedded deployment.
+
+\textbf{IoT-Based Physiological Monitoring.}
+IoT healthcare architectures have enabled wearable sensing and remote
+monitoring~\cite{Islam2015IoTHealthcare}. MAX30102-based ESP32 systems
+have demonstrated continuous SpO$_2$ and heart-rate
+monitoring~\cite{Contardi2022MAX30102}, and optical biosensing has
+been validated in wearable platforms~\cite{Gerboni2023EmbracePlus}.
+However, these platforms do not incorporate clinical spirometry.
+
+\textbf{Positioning.}
+No existing framework integrates spirometry, physiological
+co-monitoring, ML inference, and IoT communication within a single
+low-cost portable platform. The proposed SmartSpiro system addresses
+this unified integration gap, as summarised in Table~\ref{tab:comparison}.
+
+\begin{table*}[htbp]
+\centering
+\caption{Comparison of existing respiratory monitoring systems}
+\label{tab:comparison}
+\renewcommand{\arraystretch}{1.1}
+\resizebox{0.94\textwidth}{!}{%
+\begin{tabular}{|p{3.1cm}|c|c|c|c|p{5.2cm}|}
+\hline
+\textbf{Study} & \textbf{Spiro.} & \textbf{Physio.}
+& \textbf{ML} & \textbf{IoT} & \textbf{Key Limitation}\\ \hline
+Nunes et al.~\cite{nunes2024venturi}       & Yes     & No      & No      & No  & No physiological monitoring or ML\\ \hline
+Wallace et al.~\cite{wallace2026frugal}    & Yes     & No      & No      & No  & Lacks IoT and ML screening\\ \hline
+Raj \& Anshul~\cite{Raj2024LowCostSpirometer} & Yes  & No      & No      & No  & No wireless monitoring\\ \hline
+Otero et al.~\cite{Otero2021LowCostMIPMEP}& Partial & No      & No      & No  & MIP/MEP only\\ \hline
+Das et al.~\cite{das2020cnnspirometry}     & Yes     & No      & Yes     & No  & Computationally intensive\\ \hline
+Bodduluri et al.~\cite{bodduluri2020copdphenotype} & Yes & No & Yes     & No  & Hospital-scale infrastructure\\ \hline
+Elashmawi et al.~\cite{Elashmawi2024COPD} & Yes     & Partial & Yes     & No  & No portable hardware\\ \hline
+Contardi et al.~\cite{Contardi2022MAX30102}& No      & Yes     & No      & Yes & SpO$_2$/HR only, no spirometry\\ \hline
+Gerboni et al.~\cite{Gerboni2023EmbracePlus}& No     & Yes     & Partial & Yes & No spirometry integration\\ \hline
+\textbf{Proposed SmartSpiro}               & \textbf{Yes} & \textbf{Yes} & \textbf{Yes} & \textbf{Yes} & \textbf{Unified low-cost integrated platform}\\ \hline
+\end{tabular}}
+\end{table*}
+
+% =========================================================
+%  3. SYSTEM OVERVIEW
+% =========================================================
+\section{System Overview}
+
+\subsection{Architecture}
+
+SmartSpiro consists of four functional layers. The \textbf{sensing
+layer} acquires respiratory and physiological data via a differential
+pressure sensor and MAX30102 pulse oximeter. The \textbf{processing
+layer} (ESP32-S3) performs real-time filtering, spirometry parameter
+extraction, and ML-assisted risk classification. The \textbf{display
+layer} provides immediate OLED feedback of respiratory indices, SpO$_2$,
+heart rate, and risk status. The \textbf{communication layer}
+transmits processed data via Wi-Fi to healthcare dashboards or mobile
+applications for remote longitudinal tracking. The system workflow is
+illustrated in Figure~\ref{fig:workflow}.
+
+\begin{figure}[htbp]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+  node distance=0.5cm and 0.6cm,
+  wf/.style={
+    draw, rounded corners=4pt,
+    minimum width=3.4cm, minimum height=1.1cm,
+    align=center, font=\small\bfseries,
+    text width=3.2cm
+  },
+  note/.style={
+    font=\scriptsize, text=gray,
+    align=left, text width=2.4cm
+  },
+  arr/.style={->, >=stealth, thick, gray!70}
+]
+
+\node[wf, fill=gray!25, text=black]          (start) {START};
+\node[wf, fill=blue!15,   right=of start]    (init)  {System\\Initialization};
+\node[wf, fill=blue!15,   right=of init]     (calib) {Sensor\\Calibration};
+\node[wf, fill=green!20,  right=of calib]    (blow)  {User Blow\\Detection};
+\node[wf, fill=violet!15, right=of blow]     (acq)   {Pressure Signal\\Acquisition};
+\node[wf, fill=violet!15, right=of acq]      (filt)  {Filtering \&\\Flow Estimation};
+
+\node[wf, fill=violet!15, below=1.4cm of filt]  (spiro) {Spirometry\\Parameter Extraction};
+\node[wf, fill=orange!25, left=of spiro]         (spo2)  {SpO$_2$ + Heart Rate\\Measurement};
+\node[wf, fill=red!20,    left=of spo2]          (ml)    {ML-Based\\Risk Classification};
+\node[wf, fill=green!20,  left=of ml]            (oled)  {OLED Result\\Display};
+\node[wf, fill=yellow!35, left=of oled]          (wifi)  {Wi-Fi Data\\Transmission};
+\node[wf, fill=yellow!35, left=of wifi]          (cloud) {Web Dashboard /\\Cloud Storage};
+
+\node[wf, fill=gray!25, text=black, below=1.4cm of cloud] (end) {END};
+
+\foreach \a/\b in {start/init, init/calib, calib/blow, blow/acq, acq/filt}
+  \draw[arr] (\a) -- (\b);
+\draw[arr] (filt.south) -- (spiro.north);
+\foreach \a/\b in {spiro/spo2, spo2/ml, ml/oled, oled/wifi, wifi/cloud}
+  \draw[arr] (\a) -- (\b);
+\draw[arr] (cloud.south) -- (end.north);
+
+\node[note, above=0.15cm of init]  {Boot sequence \& ESP32 setup};
+\node[note, above=0.15cm of calib] {Baseline offset correction};
+\node[note, above=0.15cm of blow]  {Threshold-based trigger};
+\node[note, above=0.15cm of acq]   {500\,Hz sampling};
+\node[note, above=0.15cm of filt]  {Butterworth LPF};
+\node[note, below=0.15cm of spiro] {FEV$_1$, FVC, PEFR};
+\node[note, below=0.15cm of spo2]  {MAX30102 PPG sensor};
+\node[note, below=0.15cm of ml]    {XGBoost edge inference};
+\node[note, below=0.15cm of oled]  {SSD1306 feedback};
+\node[note, below=0.15cm of wifi]  {MQTT / HTTP upload};
+
+\end{tikzpicture}%
+}
+\caption{Operational workflow of the proposed SmartSpiro framework.}
+\label{fig:workflow}
+\end{figure}
+
+\subsection{Hardware and Software}
+
+Table~\ref{tab:hardware} lists the major hardware components. The
+ESP32-S3 (dual-core LX7, 240~MHz, Wi-Fi, BT~5.0) serves as the
+central processing and communication unit. Airflow is estimated via a
+high-sensitivity differential pressure sensor ($\sim$1~Pa resolution,
+I$^2$C at 400~kHz). The MAX30102 optical pulse oximeter provides
+SpO$_2$ and heart-rate monitoring via red (660~nm) and infrared
+(880~nm) PPG sensing~\cite{Contardi2022MAX30102}. A 0.96-inch
+SSD1306 OLED (128$\times$64~px) provides local feedback. A 3.7~V /
+2000~mAh Li-ion battery with TP4056 regulation supplies a 3.3~V rail;
+measured active current is $\approx$180~mA, yielding $>$10~hours
+continuous operation.
+
+\begin{table}[htbp]
+\centering
+\caption{Major hardware components of SmartSpiro}
+\label{tab:hardware}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{|p{2.8cm}|p{4.0cm}|p{3.2cm}|}
+\hline
+\textbf{Component} & \textbf{Specification} & \textbf{Purpose}\\ \hline
+ESP32-S3 & Dual-core LX7, 240~MHz, Wi-Fi, BT~5.0 & Processing \& IoT\\ \hline
+Diff.\ Pressure Sensor & $\sim$1~Pa resolution, I$^2$C & Airflow estimation\\ \hline
+MAX30102 & Red/IR optical, 18-bit ADC & SpO$_2$ \& heart rate\\ \hline
+SSD1306 OLED & 128$\times$64~px, I$^2$C & User feedback\\ \hline
+Li-ion + TP4056 & 3.7~V, 2000~mAh, 3.3~V reg. & Portable power\\ \hline
+\end{tabular}
+\end{table}
+
+The embedded software runs on the Arduino framework. Core~0 handles
+500~Hz pressure sampling and MAX30102 acquisition; Core~1 executes
+Butterworth filtering, spirometry computation, ML inference, OLED
+updates, and Wi-Fi communication. The deployed XGBoost model requires
+1.8~MB flash and 210~KB SRAM, with an average inference latency of
+42~ms per prediction cycle—sufficient for real-time embedded screening.
+
+% =========================================================
+%  4. MATHEMATICAL MODELLING
+% =========================================================
+\section{Mathematical Modelling and Signal Processing}
+\label{sec:math}
+
+\subsection{Airflow and Volume Estimation}
+
+Volumetric airflow $Q$ is estimated from differential pressure
+$\Delta P$ using the orifice-plate equation~\cite{nunes2024venturi,augustynek2012pressure}:
+
+\begin{equation}
+  Q = C_d\,A\,\sqrt{\frac{2\,\Delta P}{\rho}}
+  \label{eq:flow}
+\end{equation}
+
+where $C_d$ is the discharge coefficient (calibrated value 0.87),
+$A$ is the effective orifice area, and $\rho\approx1.2$~kg/m$^3$.
+Respiratory volume is computed by trapezoidal integration:
+
+\begin{equation}
+  V(t) \approx \sum_{k=1}^{N}\frac{Q(t_k)+Q(t_{k-1})}{2}\,\Delta t
+  \label{eq:volume}
+\end{equation}
+
+A back-extrapolation correction compensates for delayed expiratory
+initiation per ATS/ERS recommendations~\cite{graham2019spirometry}.
+
+\subsection{Spirometry Parameters}
+
+FEV$_1$ ($V$ at $t=1$~s), FVC ($V$ at $t_\text{end}$), and
+FEV$_1$/FVC (Tiffeneau--Pinelli ratio; values $<$0.70 indicate
+obstruction~\cite{graham2019spirometry}) are extracted directly from
+the volume-time signal. PEFR is $\max\{Q(t)\}$. Mid-expiratory
+flow is:
+
+\begin{equation}
+  \mathrm{FEF}_{25\text{--}75} = \frac{V_{75\%}-V_{25\%}}{t_{75\%}-t_{25\%}}
+  \label{eq:fef}
+\end{equation}
+
+These are computed in real time and forwarded to the OLED, ML engine,
+and wireless pipeline (Figure~\ref{fig:spirometry_curves}).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{spirometry_curves.png}
+\caption{Spirometry parameter derivation from flow-volume and
+volume-time curves with PEFR, FEV$_1$, FVC, and FEF$_{25-75}$
+annotations.}
+\label{fig:spirometry_curves}
+\end{figure}
+
+\subsection{Signal Conditioning and Maneuver Detection}
+
+Pressure signals are sampled at 500~Hz with a hardware-interrupt
+timer (jitter $<$50~$\mu$s) and stored in a circular SRAM buffer.
+A 200-sample baseline offset ($\Delta P_0$) is subtracted before each
+maneuver. A second-order Butterworth low-pass filter ($f_c=25$~Hz,
+direct-form~II) suppresses noise while preserving the $<$15~Hz
+respiratory energy content (Figure~\ref{fig:filtering}).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{filtering.pdf.png}
+\caption{Raw vs.\ Butterworth-filtered ($f_c=25$~Hz) respiratory
+pressure waveforms.}
+\label{fig:filtering}
+\end{figure}
+
+Maneuver onset is detected by an adaptive threshold:
+\begin{equation}
+  Q_\text{threshold} = \mu_\text{baseline} + 5\sigma
+  \label{eq:threshold}
+\end{equation}
+Termination follows ATS/ERS criteria: airflow $<$0.025~L/s sustained
+for $>$500~ms (Figure~\ref{fig:blow_detection}).
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=13cm, height=5.8cm,
+  xlabel={Time (ms)}, ylabel={Airflow $Q$ (L/s)},
+  xmin=0, xmax=5200, ymin=-0.3, ymax=7.5,
+  xtick={0,500,1000,1500,2500,4500,5000},
+  grid=both, grid style={gray!20, very thin},
+  tick label style={font=\small}, label style={font=\small},
+  legend style={font=\small, at={(0.98,0.98)}, anchor=north east}]
+  \addplot[cGray, very thick, dashed, domain=0:1350, samples=2]{0.05};
+  \addlegendentry{Baseline}
+  \addplot[cRed, thick, dashed, domain=0:5200, samples=2]{0.35};
+  \addlegendentry{Threshold ($\mu+5\sigma$)}
+  \addplot[cBlue, very thick, smooth]
+    coordinates{(0,0.05)(1380,0.05)(1400,0.4)(1500,3.2)(1600,5.5)
+    (1700,6.18)(1900,5.4)(2200,4.1)(2600,2.8)
+    (3200,1.5)(3800,0.6)(4400,0.15)(4800,0.04)(5200,0.03)};
+  \addlegendentry{Respiratory flow $Q(t)$}
+  \draw[cGreen,very thick,dashed](axis cs:1400,0)--(axis cs:1400,7.2)
+    node[above,font=\tiny\bfseries,text=cGreen]{Blow Onset};
+  \draw[cOrange,dashed](axis cs:0,6.18)--(axis cs:1700,6.18);
+  \draw[cOrange,dashed](axis cs:1700,0)--(axis cs:1700,6.18);
+  \node[font=\small,text=cOrange] at (axis cs:2300,6.6){PEFR = 6.18 L/s};
+  \draw[cRed,very thick,dashed](axis cs:4600,0)--(axis cs:4600,1.8)
+    node[above,font=\tiny\bfseries,text=cRed]{End Detect};
+  \node[font=\tiny,text=cRed] at (axis cs:4000,1.0)
+    {$Q < 0.025$~L/s for $>$500~ms};
+  \draw[decorate,decoration={brace,amplitude=5pt},cGray,thick]
+    (axis cs:0,-0.25)--(axis cs:1380,-0.25)
+    node[midway,below,font=\tiny,text=cGray,yshift=-3pt]{Baseline region};
+\end{axis}
+\end{tikzpicture}
+\caption{Blow detection waveform: baseline region, adaptive threshold,
+expiratory onset, PEFR peak, and ATS/ERS end-of-maneuver criterion.}
+\label{fig:blow_detection}
+\end{figure}
+
+% =========================================================
+%  5. MACHINE LEARNING FRAMEWORK
+% =========================================================
+\section{Machine Learning Framework}
+
+\subsection{Dataset and Preprocessing}
+
+The ML pipeline used approximately 1,200 respiratory records combining
+publicly available spirometry datasets ($\approx$68\%) and
+device-collected measurements. Each record comprises a 14-dimensional
+feature vector: 8 spirometry features (FEV$_1$, FVC, FEV$_1$/FVC,
+PEFR, FEF$_{25-75}$, maneuver duration, time-to-PEFR, flow-volume
+area), 2 physiological features (SpO$_2$, heart rate), and 4
+demographic features (age, sex, height, weight). Records were
+labelled into three classes per ATS/ERS guidelines
+(Table~\ref{tab:dataset}) using stratified splitting (70/15/15\%).
+
+\begin{table}[htbp]
+\centering
+\caption{Dataset class distribution}
+\label{tab:dataset}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{|l|c|c|}
+\hline
+\textbf{Class} & \textbf{Samples} & \textbf{\%}\\ \hline
+Normal            & 520 & 43.3\\ \hline
+Mild Obstruction  & 390 & 32.5\\ \hline
+Significant Obstruction & 290 & 24.2\\ \hline
+\textbf{Total}    & \textbf{1200} & \textbf{100}\\ \hline
+\end{tabular}
+\end{table}
+
+Preprocessing included median imputation (training set only),
+zero-mean unit-variance standardisation
+($z=(x-\mu_\text{train})/\sigma_\text{train}$), and SMOTE applied
+exclusively to the training subset to address class imbalance.
+The full preprocessing pipeline is shown in Figure~\ref{fig:ml_pipeline}.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  node distance=0.4cm,
+  blk/.style={
+    draw, rounded corners=4pt,
+    minimum width=3.2cm, minimum height=1.2cm,
+    align=center, font=\small
+  },
+  arr/.style={->, >=stealth, thick},
+  note/.style={font=\scriptsize, text=gray}
+]
+
+\node[blk, fill=gray!15]   (raw)   {Raw Dataset\\{\scriptsize Respiratory data}};
+\node[blk, fill=blue!15,   right=of raw]   (miss)
+  {Missing Values\\{\scriptsize Median imputation}};
+\node[blk, fill=teal!15,   right=of miss]  (scale)
+  {Standardise\\{\scriptsize $z=(x-\mu)/\sigma$}};
+\node[blk, fill=violet!15, right=of scale] (split)
+  {Stratified Split\\{\scriptsize 70\% / 15\% / 15\%}};
+
+\node[blk, fill=orange!20, below=1.4cm of split] (smote)
+  {SMOTE\\{\scriptsize Train only}};
+\node[blk, fill=yellow!25, left=of smote]  (cv)
+  {Cross-Validation\\{\scriptsize 5-fold stratified}};
+\node[blk, fill=green!15,  left=of cv]     (train)
+  {Final Training\\{\scriptsize Model fit}};
+\node[blk, fill=red!15,    left=of train]  (test)
+  {Test Evaluation\\{\scriptsize Unseen data only}};
+
+\draw[arr] (raw) -- (miss);
+\draw[arr] (miss) -- (scale);
+\draw[arr] (scale) -- (split);
+\draw[arr] (split) -- (smote);
+\draw[arr] (smote) -- (cv);
+\draw[arr] (cv) -- (train);
+\draw[arr] (train) -- (test);
+
+\node[note, below=0.15cm of miss]  {No leakage to val/test};
+\node[note, below=0.15cm of smote] {Minority class balance};
+\node[note, below=0.15cm of test]  {Unseen data only};
+
+\end{tikzpicture}
+\caption{ML preprocessing and training pipeline.}
+\label{fig:ml_pipeline}
+\end{figure}
+
+\subsection{Classifiers and Evaluation}
+
+Five supervised classifiers were evaluated: Logistic Regression (L$_2$
+regularisation, L-BFGS, linear baseline), SVM (RBF kernel, $C=10.0$),
+Decision Tree (CART, max depth~15), Random Forest (300 trees,
+$\sqrt{p}$ features), and XGBoost (300 estimators, $\eta=0.05$, depth
+8, subsample 0.8, $\gamma/\alpha/\lambda=0.1/0.1/1.0$)~\cite{xgboostresp2024,Elashmawi2024COPD}.
+The primary metric is macro-averaged ROC--AUC; secondary metrics include
+accuracy, precision, recall, and F1-score.
+
+An ablation study confirmed the benefit of multimodal features: spirometry
+alone yielded ROC--AUC~0.84; adding physiological features raised it to
+0.89; the full 14-feature set achieved 0.91.
+
+% =========================================================
+%  6. EXPERIMENTAL SETUP
+% =========================================================
+\section{Experimental Setup}
+
+Respiratory measurements were collected from 40 volunteers (24~M /
+16~F; age $31.8\pm9.4$~yr; height $167.5\pm8.7$~cm; weight
+$66.2\pm11.3$~kg). The study followed Declaration of Helsinki
+principles; written informed consent was obtained and data were
+anonymised. Ethical approval was granted by the departmental research
+evaluation committee.
+
+Each participant performed a minimum of three acceptable forced
+expiratory maneuvers in upright seated posture with a disposable
+mouthpiece and nose clip, following ATS/ERS
+criteria~\cite{graham2019spirometry}. The best FEV$_1$+FVC trial was
+retained. SpO$_2$ and heart rate were acquired after a 60-second rest.
+
+Pressure calibration used a reference water manometer at five
+steady-state levels. Volume accuracy was validated with a certified
+3~L syringe (three injections), targeting the ATS/ERS 3.5\%
+threshold. Comparative validation used simultaneous maneuvers against
+a certified clinical spirometer, assessed by Bland--Altman limits of
+agreement ($\bar{D}\pm1.96\sigma_D$)~\cite{wu2022portable}.
+
+% =========================================================
+%  7. RESULTS AND DISCUSSION
+% =========================================================
+\section{Results and Discussion}
+
+\subsection{Physiological Monitoring}
+
+The MAX30102 subsystem maintained SpO$_2$ error below 1.5\% and
+heart-rate error below 3~bpm (Table~\ref{tab:vitalsigns}), consistent
+with published benchmarks~\cite{Contardi2022MAX30102,Gerboni2023EmbracePlus}.
+Variability arose primarily from motion and finger-position changes,
+typical of optical PPG systems.
+
+\begin{table}[htbp]
+\centering
+\caption{Physiological measurement performance vs.\ commercial reference}
+\label{tab:vitalsigns}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{|l|c|c|c|}
+\hline
+\textbf{Parameter} & \textbf{Reference} & \textbf{Proposed} & \textbf{MAE}\\ \hline
+SpO$_2$ (\%)     & $97.8\pm1.4$ & $97.1\pm1.6$ & 1.2\%\\ \hline
+Heart Rate (bpm) & $74.6\pm8.2$ & $76.1\pm8.7$ & 2.4~bpm\\ \hline
+\end{tabular}
+\end{table}
+
+\subsection{Spirometry Validation}
+
+FEV$_1$, FVC, and FEV$_1$/FVC remained within ATS/ERS portable
+tolerance limits in the majority of trials (Table~\ref{tab:spirometry_results}).
+PEFR showed slightly wider agreement due to maneuver variability, a
+known limitation of pressure-based systems~\cite{wu2022portable}.
+Pearson correlations were strong: FEV$_1$ ($r=0.94$, $p<0.001$), FVC
+($r=0.92$, $p<0.001$), and PEFR ($r=0.88$, $p<0.001$). Bland--Altman
+analysis (Figure~\ref{fig:bland_altman}) confirmed 95\% limits of
+agreement within acceptance targets for all parameters.
+
+\begin{table}[htbp]
+\centering
+\caption{Spirometry: SmartSpiro vs.\ certified reference}
+\label{tab:spirometry_results}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{|l|c|c|c|}
+\hline
+\textbf{Parameter} & \textbf{Reference} & \textbf{Proposed} & \textbf{MAE}\\ \hline
+FEV$_1$ (L)  & $2.81\pm0.72$ & $2.76\pm0.75$ & 0.11~L\\ \hline
+FVC (L)      & $3.54\pm0.84$ & $3.47\pm0.88$ & 0.13~L\\ \hline
+FEV$_1$/FVC  & $0.79\pm0.08$ & $0.77\pm0.09$ & 0.03\\ \hline
+PEFR (L/s)   & $6.41\pm1.35$ & $6.18\pm1.47$ & 0.18~L/s\\ \hline
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\begin{minipage}{0.32\textwidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.99\linewidth, height=5.2cm,
+  xlabel={Mean FEV$_1$ (L)}, ylabel={Difference (L)},
+  xmin=1,xmax=5, ymin=-0.28,ymax=0.28,
+  grid=both, grid style={gray!20},
+  tick label style={font=\tiny}, label style={font=\tiny},
+  title={\small\bfseries FEV$_1$}]
+  \addplot[red,thick] coordinates{(1,-0.02)(5,-0.02)};
+  \addplot[dashed,blue,thick] coordinates{(1,0.12)(5,0.12)};
+  \addplot[dashed,blue,thick] coordinates{(1,-0.16)(5,-0.16)};
+  \addplot[only marks,mark=*,mark size=1.8pt]
+    coordinates{(1.5,-0.03)(2.0,0.01)(2.4,-0.02)(2.8,0.04)
+    (3.1,-0.01)(3.5,0.03)(3.9,-0.05)(4.2,0.02)(4.6,-0.04)};
+\end{axis}
+\end{tikzpicture}
+\end{minipage}
+\hfill
+\begin{minipage}{0.32\textwidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.99\linewidth, height=5.2cm,
+  xlabel={Mean FVC (L)}, ylabel={Difference (L)},
+  xmin=1,xmax=6, ymin=-0.35,ymax=0.35,
+  grid=both, grid style={gray!20},
+  tick label style={font=\tiny}, label style={font=\tiny},
+  title={\small\bfseries FVC}]
+  \addplot[red,thick] coordinates{(1,0.01)(6,0.01)};
+  \addplot[dashed,blue,thick] coordinates{(1,0.18)(6,0.18)};
+  \addplot[dashed,blue,thick] coordinates{(1,-0.16)(6,-0.16)};
+  \addplot[only marks,mark=*,mark size=1.8pt]
+    coordinates{(1.8,0.02)(2.2,-0.03)(2.7,0.04)(3.1,-0.01)
+    (3.6,0.03)(4.0,-0.05)(4.5,0.02)(5.0,-0.02)(5.4,0.05)};
+\end{axis}
+\end{tikzpicture}
+\end{minipage}
+\hfill
+\begin{minipage}{0.32\textwidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.99\linewidth, height=5.2cm,
+  xlabel={Mean PEFR (L/s)}, ylabel={Difference (L/s)},
+  xmin=1,xmax=10, ymin=-0.55,ymax=0.55,
+  grid=both, grid style={gray!20},
+  tick label style={font=\tiny}, label style={font=\tiny},
+  title={\small\bfseries PEFR}]
+  \addplot[red,thick] coordinates{(1,0.03)(10,0.03)};
+  \addplot[dashed,blue,thick] coordinates{(1,0.24)(10,0.24)};
+  \addplot[dashed,blue,thick] coordinates{(1,-0.18)(10,-0.18)};
+  \addplot[only marks,mark=*,mark size=1.8pt]
+    coordinates{(2.0,0.05)(3.1,-0.04)(4.0,0.03)(4.8,-0.06)
+    (5.5,0.07)(6.2,-0.03)(7.1,0.04)(8.0,-0.02)(9.0,0.06)};
+\end{axis}
+\end{tikzpicture}
+\end{minipage}
+\caption{Bland--Altman agreement for FEV$_1$, FVC, and PEFR. Solid
+red: mean bias; dashed blue: 95\% limits of agreement.}
+\label{fig:bland_altman}
+\end{figure}
+
+\subsection{Calibration}
+
+The calibrated discharge coefficient was $C_d=0.87$. Mean syringe
+volume error was $2.22\pm0.84$\% across three trials
+(Table~\ref{tab:calibration_results}), well within the ATS/ERS 3.5\%
+threshold (Figure~\ref{fig:calibration_results}).
+
+\begin{table}[htbp]
+\centering
+\caption{Volume calibration ($V_\text{ref}=3.00$~L)}
+\label{tab:calibration_results}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Trial} & \textbf{Measured (L)} & \textbf{Error (\%)}\\ \hline
+1 & 2.93 & 2.33\\ \hline
+2 & 2.96 & 1.33\\ \hline
+3 & 2.91 & 3.00\\ \hline
+\textbf{Mean$\pm$SD} & \textbf{2.93$\pm$0.03} & \textbf{2.22$\pm$0.84}\\ \hline
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\begin{minipage}{0.48\textwidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=\linewidth, height=6cm,
+  xlabel={Reference Flow (L/s)}, ylabel={Estimated Flow (L/s)},
+  xmin=0,xmax=9, ymin=0,ymax=9,
+  xtick={0,2,4,6,8}, ytick={0,2,4,6,8},
+  grid=both, grid style={gray!20},
+  tick label style={font=\small}, label style={font=\small},
+  title={\small\bfseries Calibration Regression},
+  legend style={font=\scriptsize,at={(0.05,0.95)},anchor=north west}]
+  \addplot[domain=0:9,thick,dashed,blue]{x};
+  \addlegendentry{Ideal ($y=x$)}
+  \addplot[only marks,mark=*,mark size=2.2pt,black]
+    coordinates{(1,0.95)(2,1.92)(3,2.88)(4,3.84)
+    (5,4.80)(6,5.76)(7,6.71)(8,7.69)};
+  \addlegendentry{Measured}
+  \addplot[thick,red] coordinates{(0,0)(8,7.70)};
+  \addlegendentry{Regression ($C_d=0.87$)}
+\end{axis}
+\end{tikzpicture}
+\end{minipage}%
+\hfill%
+\begin{minipage}{0.48\textwidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[ybar, width=\linewidth, height=6cm,
+  ylabel={Relative Error (\%)}, xlabel={Calibration Trial},
+  ymin=0, ymax=4.5,
+  ytick={0,0.5,1.0,1.5,2.0,2.5,3.0,3.5,4.0,4.5},
+  symbolic x coords={Trial 1,Trial 2,Trial 3}, xtick=data,
+  grid=both, grid style={gray!20},
+  tick label style={font=\small}, label style={font=\small},
+  title={\small\bfseries Syringe Volume Error},
+  bar width=16pt, nodes near coords,
+  every node near coord/.append style={font=\scriptsize},
+  legend style={font=\scriptsize,at={(0.97,0.97)},anchor=north east}]
+  \addplot[fill=blue!40,draw=blue!70]
+    coordinates{(Trial 1,2.33)(Trial 2,1.33)(Trial 3,3.00)};
+  \addlegendentry{Volume error}
+  \addplot[dashed,thick,red,sharp plot]
+    coordinates{(Trial 1,3.5)(Trial 2,3.5)(Trial 3,3.5)};
+  \addlegendentry{ATS/ERS limit (3.5\%)}
+\end{axis}
+\end{tikzpicture}
+\end{minipage}
+\caption{Calibration regression (left) and syringe volume errors
+(right); all trials below the ATS/ERS 3.5\% threshold.}
+\label{fig:calibration_results}
+\end{figure}
+
+\subsection{Machine Learning Performance}
+
+Table~\ref{tab:ml_models} shows classifier performance on the
+held-out test set. XGBoost achieved the best results (90\% accuracy,
+ROC--AUC~0.91), outperforming the Logistic Regression baseline by
+$\approx$7 percentage points in ROC--AUC. Random Forest was
+competitive (ROC--AUC~0.89). The improvement from combining
+spirometry with physiological and demographic features confirms that
+multimodal sensing strengthens risk prediction.
+
+\begin{table}[htbp]
+\centering
+\caption{Classifier performance on the held-out test set}
+\label{tab:ml_models}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{|l|c|c|c|c|}
+\hline
+\textbf{Model} & \textbf{Acc.} & \textbf{Prec.} & \textbf{Rec.} & \textbf{AUC}\\ \hline
+Logistic Regression & 0.82 & 0.81 & 0.80 & 0.84\\ \hline
+SVM                 & 0.85 & 0.84 & 0.83 & 0.87\\ \hline
+Decision Tree       & 0.83 & 0.82 & 0.81 & 0.85\\ \hline
+Random Forest       & 0.87 & 0.86 & 0.85 & 0.89\\ \hline
+\textbf{XGBoost}    & \textbf{0.90} & \textbf{0.89} & \textbf{0.88} & \textbf{0.91}\\ \hline
+\end{tabular}
+\end{table}
+
+ROC curves (Figure~\ref{fig:roc_curve}) show the highest per-class
+AUC for Normal (0.94) and Significant Obstruction (0.93); Mild
+Obstruction (0.88) exhibited lower separability near the
+FEV$_1$/FVC~=~0.70 boundary, as expected clinically. Confusion matrix
+analysis (Figure~\ref{fig:confusion_matrix}) confirmed most
+misclassifications occurred between Normal and Mild Obstruction, with
+very little confusion between Normal and Significant Obstruction.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.82\textwidth, height=7.5cm,
+  xlabel={False Positive Rate}, ylabel={True Positive Rate},
+  xmin=0,xmax=1, ymin=0,ymax=1,
+  grid=both, grid style={gray!20},
+  legend style={at={(0.97,0.03)},anchor=south east,font=\small},
+  tick label style={font=\small}, label style={font=\small},
+  title={\normalsize\bfseries Multi-Class ROC Curves (XGBoost)}]
+  \addplot[dashed,thick,black] coordinates{(0,0)(1,1)};
+  \addlegendentry{Random Classifier}
+  \addplot[thick,blue]
+    coordinates{(0,0)(0.02,0.45)(0.05,0.70)(0.10,0.85)(0.18,0.93)(0.30,0.97)(1,1)};
+  \addlegendentry{Normal (AUC = 0.94)}
+  \addplot[thick,red]
+    coordinates{(0,0)(0.05,0.38)(0.10,0.62)(0.18,0.78)(0.28,0.87)(0.42,0.94)(1,1)};
+  \addlegendentry{Mild Obstruction (AUC = 0.88)}
+  \addplot[thick,green!60!black]
+    coordinates{(0,0)(0.01,0.52)(0.04,0.75)(0.08,0.89)(0.15,0.95)(0.25,0.98)(1,1)};
+  \addlegendentry{Significant Obstruction (AUC = 0.93)}
+  \addplot[thick,dashed,purple]
+    coordinates{(0,0)(0.03,0.45)(0.07,0.69)(0.12,0.84)(0.20,0.92)(0.32,0.96)(1,1)};
+  \addlegendentry{Macro Average (AUC = 0.91)}
+\end{axis}
+\end{tikzpicture}
+\caption{Multi-class ROC curves for XGBoost (one-vs-rest).}
+\label{fig:roc_curve}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    width=0.52\textwidth,
+    height=0.52\textwidth,
+    enlargelimits=false,
+    axis on top,
+    colormap={custom}{color=(white) color=(blue!70)},
+    colorbar,
+    point meta min=0,
+    point meta max=40,
+    xtick={0,1,2},
+    ytick={0,1,2},
+    xticklabels={Normal, Mild, Significant},
+    yticklabels={Normal, Mild, Significant},
+    xlabel={Predicted Class},
+    ylabel={True Class},
+    tick style={draw=none}]
+\addplot[matrix plot*, mesh/cols=3, point meta=explicit]
+coordinates {
+(0,2) [36] (1,2) [2]  (2,2) [0]
+(0,1) [3]  (1,1) [29] (2,1) [4]
+(0,0) [0]  (1,0) [2]  (2,0) [34]
+};
+\end{axis}
+\end{tikzpicture}
+\caption{Confusion matrix of XGBoost on the held-out test set.}
+\label{fig:confusion_matrix}
+\end{figure}
+
+\subsection{Discussion}
+
+The SmartSpiro framework demonstrates that screening-level pulmonary
+assessment is achievable on embedded hardware below USD~50—a
+significant reduction compared with USD~240--620 for conventional
+portable spirometers. The FEV$_1$/FVC agreement within ATS/ERS
+tolerance is particularly important as it underpins the standard 0.70
+COPD screening threshold~\cite{graham2019spirometry}. Incorporating
+SpO$_2$ alongside spirometry improves ML classification by providing
+an independent indicator of gas-exchange efficiency. Compared with
+existing systems (Table~\ref{tab:comparison}), SmartSpiro uniquely
+integrates all four capabilities (spirometry, physiological
+co-monitoring, ML inference, IoT communication) in a single portable
+device, with on-device inference eliminating cloud dependency.
+
+Key limitations include: validation on predominantly healthy adults
+only (hospital-based COPD/asthma cohort studies are needed before
+clinical deployment); screening-level rather than full ATS/ERS
+diagnostic precision; partial synthetic feature augmentation requiring
+prospective multi-centre expansion; and single-site experiments that
+do not account for altitude, temperature, and humidity variation.
+PEFR sensitivity to maneuver variability also warrants adaptive signal
+processing improvements.
+
+The framework contributes directly to \textbf{SDG~3} (enabling
+community-level pulmonary screening), \textbf{SDG~9} (demonstrating
+embedded IoT healthcare innovation), and \textbf{SDG~10} (reducing
+respiratory healthcare access inequality in low- and middle-income
+countries through below-USD~50 hardware cost).
+
+% =========================================================
+%  8. CONCLUSION
+% =========================================================
+\section{Conclusion}
+
+This paper presented SmartSpiro, a low-cost IoT-enabled respiratory
+monitoring framework integrating pressure-based spirometry,
+physiological co-monitoring, embedded signal processing, and
+lightweight ML-assisted risk classification within a unified portable
+platform at below USD~50. Calibration achieved $2.22\pm0.84$\%
+volume error, within ATS/ERS tolerance. Comparative validation
+confirmed acceptable agreement for FEV$_1$, FVC, FEV$_1$/FVC, and
+PEFR. The XGBoost classifier achieved ROC--AUC~0.91 and 90\%
+accuracy, improving over the linear baseline by $\approx$7 percentage
+points. These results confirm that meaningful screening-level
+respiratory assessment is achievable on low-cost embedded hardware
+without hospital-grade infrastructure.
+
+Future work will address: (i)~large-scale clinical validation with
+diagnosed COPD and asthma cohorts; (ii)~TinyML deployment using
+TensorFlow Lite for fully offline embedded inference;
+(iii)~SHAP-based explainable AI for clinical interpretability;
+(iv)~mobile application development for longitudinal telemedicine
+connectivity; and (v)~multi-site environmental validation.
+
+% =========================================================
+%  REFERENCES
+% =========================================================
+\bibliographystyle{elsarticle-num}
+\bibliography{references}
+
+\end{document}

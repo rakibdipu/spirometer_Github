@@ -1,0 +1,42 @@
+# Compiled Binaries & Build Directories
+build/
+bin/
+*.hex
+*.bin
+*.elf
+.pio/
+.pioenvs/
+.piolibdeps/
+
+# Python Cache & Virtual Environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+ENV/
+*.egg-info/
+.pytest_cache/
+
+# OS / Editor Metadata
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.vscode/
+.idea/
+
+# LaTeX Build Artifacts
+*.aux
+*.bbl
+*.blg
+*.log
+*.out
+*.toc
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+
+# Large Archive Zips
+*.zip
+*.tar.gz
