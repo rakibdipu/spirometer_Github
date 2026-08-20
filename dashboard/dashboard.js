@@ -8,6 +8,7 @@
 let port, reader, writer;
 let flowVolumeChart, volumeTimeChart;
 let isConnected = false;
+let sessionData = []; // Stores each received report for CSV export
 
 document.addEventListener('DOMContentLoaded', () => {
     initCharts();
@@ -323,6 +324,22 @@ function renderReport(report) {
         volumeTimeChart.data.datasets[0].data = report.volume_samples;
         volumeTimeChart.update();
     }
+
+    // Buffer this report for CSV export
+    sessionData.push({
+        timestamp: new Date().toISOString(),
+        fev1: report.fev1,
+        fvc: report.fvc,
+        fev1_fvc: report.fev1_fvc,
+        pefr_lpm: report.pefr_lpm,
+        pefr_lps: report.pefr_lps,
+        fef2575: report.fef2575,
+        spo2: report.spo2,
+        heart_rate: report.heart_rate,
+        diagnosis: report.diagnosis_text,
+        confidence: report.confidence,
+        ats_pass: report.ats_pass
+    });
 }
 
 // -------------------------------------------------------------
@@ -380,5 +397,33 @@ function runSimulationManeuver() {
 }
 
 function exportCsvData() {
-    alert('Exporting clinical spirometry record to CSV...');
+    if (sessionData.length === 0) {
+        alert('No data to export yet. Run a simulation or connect to ESP32 first.');
+        return;
+    }
+    const headers = ['Timestamp','FEV1 (L)','FVC (L)','FEV1/FVC (%)','PEFR (L/min)','PEFR (L/s)','FEF25-75 (L/s)','SpO2 (%)','Heart Rate (BPM)','Diagnosis','Confidence','ATS Pass'];
+    const rows = sessionData.map(r => [
+        r.timestamp,
+        r.fev1.toFixed(2),
+        r.fvc.toFixed(2),
+        r.fev1_fvc.toFixed(1),
+        r.pefr_lpm.toFixed(1),
+        r.pefr_lps.toFixed(2),
+        r.fef2575.toFixed(2),
+        r.spo2.toFixed(1),
+        Math.round(r.heart_rate),
+        `"${r.diagnosis}"`,
+        (r.confidence * 100).toFixed(1) + '%',
+        r.ats_pass ? 'PASS' : 'FAIL'
+    ]);
+    const csvContent = [headers.join(','), ...rows.map(r => r.join(','))].join('\n');
+    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `SmartSpiro_Session_${new Date().toISOString().replace(/[:.]/g,'-')}.csv`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
 }
